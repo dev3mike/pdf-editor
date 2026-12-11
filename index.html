@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A minimal, private PDF editor that runs entirely in your browser. Edit existing text in place, annotate, and rearrange pages." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>PDF Editor</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="./favicon.svg" alt="" width="22" height="22" />
+        <span>PDF Editor</span>
+      </div>
+
+      <div class="group" id="tools" role="toolbar" aria-label="Tools">
+        <button data-tool="select" title="Select (V)" class="active"><i data-lucide="mouse-pointer-2"></i></button>
+        <button data-tool="edit" title="Edit existing text (E)"><i data-lucide="text-cursor-input"></i></button>
+        <button data-tool="text" title="Add text (T)"><i data-lucide="type"></i></button>
+        <button data-tool="draw" title="Draw (D)"><i data-lucide="pencil"></i></button>
+        <button data-tool="highlight" title="Highlight text (H)"><i data-lucide="highlighter"></i></button>
+        <button data-tool="rect" title="Rectangle (R)"><i data-lucide="square"></i></button>
+        <button data-tool="image" title="Insert image (I)"><i data-lucide="image-plus"></i></button>
+        <button data-tool="erase" title="Erase area permanently (X)"><i data-lucide="eraser"></i></button>
+      </div>
+
+      <div class="group">
+        <label class="color" title="Color"><input type="color" id="color" value="#1d4ed8" /></label>
+        <select id="size" title="Font size / stroke width">
+          <option value="8">8</option>
+          <option value="10">10</option>
+          <option value="12" selected>12</option>
+          <option value="14">14</option>
+          <option value="18">18</option>
+          <option value="24">24</option>
+          <option value="36">36</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <button id="undo" title="Undo (Ctrl+Z)"><i data-lucide="undo-2"></i></button>
+        <button id="redo" title="Redo (Ctrl+Shift+Z)"><i data-lucide="redo-2"></i></button>
+      </div>
+
+      <div class="group">
+        <button id="zoom-out" title="Zoom out"><i data-lucide="zoom-out"></i></button>
+        <span id="zoom-label">100%</span>
+        <button id="zoom-in" title="Zoom in"><i data-lucide="zoom-in"></i></button>
+      </div>
+
+      <div class="spacer"></div>
+
+      <button id="open" class="ghost" title="Open PDF (Ctrl+O)"><i data-lucide="folder-open"></i><span>Open</span></button>
+      <button id="download" class="primary" title="Download (Ctrl+S)" disabled><i data-lucide="download"></i><span>Download</span></button>
+    </header>
+
+    <main>
+      <aside class="sidebar" id="sidebar" hidden>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="sidebar-actions">
+          <button id="add-page" class="ghost"><i data-lucide="file-plus-2"></i><span>Blank page</span></button>
+          <button id="merge" class="ghost"><i data-lucide="files"></i><span>Merge PDF</span></button>
+        </div>
+      </aside>
+
+      <section class="viewer" id="viewer">
+        <div class="empty" id="empty">
+          <div class="drop">
+            <h1>Edit PDFs right in your browser</h1>
+            <p>Change existing text, annotate, sign and rearrange pages.<br />Your files never leave your device.</p>
+            <div class="row">
+              <button id="empty-open" class="primary"><i data-lucide="folder-open"></i><span>Open a PDF</span></button>
+              <button id="sample" class="ghost">Try a sample</button>
+            </div>
+            <p class="hint">or drop a file anywhere</p>
+          </div>
+        </div>
+        <div class="pages" id="pages"></div>
+      </section>
+    </main>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="loading" id="loading"><div class="spinner"></div></div>
+
+    <input type="file" id="file-input" accept="application/pdf,.pdf" hidden />
+    <input type="file" id="merge-input" accept="application/pdf,.pdf" hidden />
+    <input type="file" id="image-input" accept="image/png,image/jpeg" hidden />
+
+    <footer class="footer">
+      <a href="https://github.com/dev3mike/pdf-editor" id="repo-link" target="_blank" rel="noopener">Source code</a> · AGPL-3.0 · Powered by
+      <a href="https://mupdf.com/" target="_blank" rel="noopener">MuPDF</a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

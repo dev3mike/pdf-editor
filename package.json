@@ -1,0 +1,29 @@
+{
+  "name": "pdf-editor",
+  "version": "0.1.0",
+  "description": "A minimal, private PDF editor that runs in the browser, with true in-place text editing (MuPDF WebAssembly).",
+  "scripts": {
+    "test": "node scripts/test-core.ts",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "sample": "node scripts/make-sample.mjs"
+  },
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "dependencies": {
+    "lucide": "^1.90.0",
+    "mupdf": "^1.28.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dev3mike/pdf-editor.git"
+  },
+  "homepage": "https://dev3mike.github.io/pdf-editor/"
+}
